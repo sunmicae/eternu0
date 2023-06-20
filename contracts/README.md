@@ -1,26 +1,4 @@
 
-
-<!-- <picture>
-  <source media="(prefers-color-scheme: dark)" srcset=".github/mark-dark.svg">
-  <img alt="Dojo logo" align="right" width="120" src=".github/mark-light.svg">
-</picture> -->
-
-<a href="https://twitter.com/lootrealms">
-<img src="https://img.shields.io/twitter/follow/lootrealms?style=social"/>
-</a>
-<a href="https://twitter.com/BibliothecaDAO">
-<img src="https://img.shields.io/twitter/follow/BibliothecaDAO?style=social"/>
-</a>
-
-
-[![discord](https://img.shields.io/badge/join-bibliothecadao-black?logo=discord&logoColor=white)](https://discord.gg/bibliothecadao)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
-
-![background](./bg.png)
-
-# Realms: Eternum
-Eternum is the first mod of the Realms Autonomous World built on [dojo](https://github.com/dojoengine/dojo). It will form the base economic layer of the Autonomous World.
-
 ### Table of Contents
 - [Installation](#Installation)
 - [Contributing](#Contributing)
@@ -103,8 +81,3 @@ curl -L https://install.dojoengine.org | bash
 Read the dojo book [here](https://book.dojoengine.org/index.html) to discover the toolchain in depth.
 
 ---
-## Contributing
-We welcome contributions from the community! Please read the [CONTRIBUTING.md](CONTRIBUTING.md) file for guidelines on how to contribute to the project. 
-
-## License
-This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for more information.
