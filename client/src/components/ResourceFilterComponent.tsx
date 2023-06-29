@@ -38,7 +38,7 @@ export const ResourceFilter = ({ }: ResourceFilterProps) => {
                     </div>
                 </FilterPopup.Head>
                 <FilterPopup.Body>
-                    <div className='grid grid-cols-3 gap-1 p-1'>
+                    <div className='grid grid-cols-3 gap-1 p-2'>
                         {resources.map((resource, index) => (
                             <SelectBox key={index} selected={selectedResources.includes(resource.trait)} onClick={() => selectResource(resource.trait)}>
                                 <div className='flex items-center'>
