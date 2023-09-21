@@ -4,21 +4,31 @@ import { BaseContainer } from "../containers/BaseContainer";
 import { useGetRealm } from "../hooks/helpers/useRealm";
 import useRealmStore from "../hooks/store/useRealmStore";
 import { Transition } from "@headlessui/react";
-import { Fragment } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { useLocation } from "wouter";
 
 const RealmManagementModule = () => {
   const { realmEntityId } = useRealmStore();
-
   const { realm } = useGetRealm(realmEntityId);
-
   const [location] = useLocation();
+  const [showMenu, setShowMenu] = useState(false);
+
+  useEffect(() => {
+    if (!location.includes("/map") && realm) {
+      setTimeout(() => {
+        setShowMenu(true);
+      }, 350);
+    } else {
+      setShowMenu(false);
+    }
+  }, [location, realm]);
 
   return (
     <>
       {
         <Transition
-          show={realm && location !== "/map" ? true : false}
+          show={showMenu}
+          appear
           as={Fragment}
           enter="transition-opacity duration-300"
           enterFrom="opacity-0"
