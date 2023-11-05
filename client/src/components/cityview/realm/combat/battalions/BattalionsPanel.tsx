@@ -11,6 +11,7 @@ import { Battalion } from "./Battalion";
 import { useGetCaravansWithResourcesChest } from "../../../../../hooks/helpers/useResources";
 import { useCombat } from "../../../../../hooks/helpers/useCombat";
 import { CreateBattalionPopup } from "./CreateBattalionPopup";
+import useRealmStore from "../../../../../hooks/store/useRealmStore";
 
 type MarketPanelProps = {};
 
@@ -19,15 +20,25 @@ export const BattalionsPanel = ({}: MarketPanelProps) => {
   const [showBuildBattalion, setShowBuildBattalion] = useState(false);
   const [selectedResources, setSelectedResources] = useState<string[]>([]);
   const [selectedOrders, setSelectedOrders] = useState<string[]>([]);
+  const [showDetails, setShowDetails] = useState(false);
 
   const [activeSort, setActiveSort] = useState<SortInterface>({
     sortKey: "number",
     sort: "none",
   });
 
-  const { getBattalionsOnPosition } = useCombat();
+  const onClickDetails = () => {
+    setShowDetails((prev) => !prev);
+  };
 
-  const { caravansAtPositionWithInventory: caravanIds } = useGetCaravansWithResourcesChest();
+  const realmEntityId = useRealmStore((state) => state.realmEntityId);
+
+  const { getRealmBattalions, getEntitiesCombatInfo } = useCombat();
+  const entities = getRealmBattalions(realmEntityId);
+
+  const battalions = useMemo(() => {
+    return getEntitiesCombatInfo(entities);
+  }, [entities]);
 
   const sortingParams = useMemo(() => {
     return [
@@ -67,18 +78,37 @@ export const BattalionsPanel = ({}: MarketPanelProps) => {
       </SortPanel>
       {/* // TODO: need to filter on only trades that are relevant (status, not expired, etc) */}
       {showBuildBattalion && <CreateBattalionPopup onClose={() => setShowBuildBattalion(false)} />}
-      <div className="flex flex-col p-2 space-y-2">
-        {caravanIds.map((caravanId) => (
-          <Battalion key={caravanId} caravanId={caravanId} />
-        ))}
+      {!showDetails && (
+        <div className="flex flex-col p-2 space-y-2">
+          <Battalion
+            battalion={{
+              entityId: undefined,
+              health: battalions.reduce((acc, battalion) => acc + battalion.health, 0),
+              quantity: battalions.reduce((acc, battalion) => acc + battalion.quantity, 0),
+              attack: battalions.reduce((acc, battalion) => acc + battalion.attack, 0),
+              defence: battalions.reduce((acc, battalion) => acc + battalion.defence, 0),
+              sec_per_km: battalions.reduce((acc, battalion) => acc + battalion.sec_per_km, 0),
+              blocked: false,
+              capacity: battalions.reduce((acc, battalion) => acc + battalion.capacity, 0),
+            }}
+          />
+        </div>
+      )}
+      {showDetails && (
+        <div className="flex flex-col p-2 space-y-2">
+          {battalions.map((battalion) => (
+            <Battalion key={battalion.entityId} battalion={battalion} />
+          ))}
+        </div>
+      )}
+      <div className="sticky w-32 -translate-x-1/2 bottom-2 left-1/2 !rounded-full flex flex-col items-center">
+        <Button className="mb-2" onClick={onClickDetails} variant="primary">
+          {showDetails ? "+ Hide Details" : "+ Show Details"}
+        </Button>
+        <Button className="" onClick={() => setShowBuildBattalion(true)} variant="primary">
+          + Create new battalions
+        </Button>
       </div>
-      <Button
-        className="sticky w-32 -translate-x-1/2 bottom-2 left-1/2 !rounded-full"
-        onClick={() => setShowBuildBattalion(true)}
-        variant="primary"
-      >
-        + Create new battalions
-      </Button>
     </div>
   );
 };
