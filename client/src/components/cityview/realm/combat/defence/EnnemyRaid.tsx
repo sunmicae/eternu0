@@ -1,11 +1,9 @@
-import React, { useState } from "react";
+import React from "react";
 import { OrderIcon } from "../../../../../elements/OrderIcon";
-import Button from "../../../../../elements/Button";
 
 import clsx from "clsx";
-import useRealmStore from "../../../../../hooks/store/useRealmStore";
 import useBlockchainStore from "../../../../../hooks/store/useBlockchainStore";
-import { getRealmIdByPosition, getRealmNameById, getRealmOrderNameById } from "../../../../../utils/realms";
+import { getRealmNameById, getRealmOrderNameById } from "../../../../../utils/realms";
 import { ReactComponent as Pen } from "../../../../../assets/icons/common/pen.svg";
 import { ReactComponent as CaretDownFill } from "../../../../../assets/icons/common/caret-down-fill.svg";
 import { ReactComponent as DonkeyIcon } from "../../../../../assets/icons/units/donkey-circle.svg";
@@ -18,10 +16,8 @@ type IncomingOrderProps = {
   raider: CombatInfo;
 } & React.HTMLAttributes<HTMLDivElement>;
 
-export const EnnemyRaid = ({ raider, ...props }: IncomingOrderProps) => {
+export const EnemyRaid = ({ raider, ...props }: IncomingOrderProps) => {
   const { entityId, health, quantity, capacity, attack, defence, originRealmId, arrivalTime } = raider;
-
-  //   const realmId = useRealmStore((state) => state.realmId);
 
   const nextBlockTimestamp = useBlockchainStore((state) => state.nextBlockTimestamp);
 
