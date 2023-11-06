@@ -10,8 +10,9 @@ import { getComponentValue } from "@latticexyz/recs";
 import { divideByPrecision, getEntityIdFromKeys } from "../../../../../utils/utils";
 import { useGetRealm } from "../../../../../hooks/helpers/useRealm";
 import * as realmsData from "../../../../../geodata/realms.json";
-import { ROAD_COST_PER_USAGE } from "@bibliothecadao/eternum";
+import { Duty, ROAD_COST_PER_USAGE } from "@bibliothecadao/eternum";
 import { getResourceCost } from "../../../../../utils/combat";
+import { useCombat } from "../../../../../hooks/helpers/useCombat";
 
 type RoadBuildPopupProps = {
   //   toEntityId: number;
@@ -22,7 +23,7 @@ export const CreateRaidsPopup = ({ onClose }: RoadBuildPopupProps) => {
   const {
     setup: {
       components: { Resource },
-      systemCalls: { create_soldiers },
+      systemCalls: { group_and_deploy_soldiers },
     },
     account: { account },
   } = useDojo();
@@ -31,7 +32,11 @@ export const CreateRaidsPopup = ({ onClose }: RoadBuildPopupProps) => {
   const [loading, setLoading] = useState(false);
   const [soldierAmount, setSoldierAmount] = useState(2);
 
-  let { realmEntityId } = useRealmStore();
+  const realmEntityId = useRealmStore((state) => state.realmEntityId);
+
+  const { useRealmBattalions } = useCombat();
+
+  const realmBattalions = useRealmBattalions(realmEntityId);
 
   const [totalAttack, totalDefence, totalHealth] = useMemo(() => {
     return [10 * soldierAmount, 10 * soldierAmount, 10 * soldierAmount];
@@ -48,7 +53,12 @@ export const CreateRaidsPopup = ({ onClose }: RoadBuildPopupProps) => {
 
   const onBuild = async () => {
     setLoading(true);
-    await create_soldiers({ signer: account, realm_entity_id: BigInt(realmEntityId), quantity: BigInt(soldierAmount) });
+    await group_and_deploy_soldiers({
+      signer: account,
+      realm_entity_id: BigInt(realmEntityId),
+      soldier_ids: realmBattalions.slice(0, soldierAmount).map((battalionId) => BigInt(battalionId)),
+      duty: Duty.ATTACK,
+    });
     setLoading(false);
     onClose();
   };
@@ -83,7 +93,7 @@ export const CreateRaidsPopup = ({ onClose }: RoadBuildPopupProps) => {
           {/* {toRealm && <Headline size="big">Build road to {realmsData["features"][toRealm.realmId - 1].name}</Headline>} */}
           <div className={"relative w-full mt-3"}>
             <img src={`/images/road.jpg`} className="object-cover w-full h-full rounded-[10px]" />
-            <div className="flex flex-col p-2 left-2 bottom-2 rounded-[10px] bg-black/60">
+            {/* <div className="flex flex-col p-2 left-2 bottom-2 rounded-[10px] bg-black/60">
               <div className="mb-1 ml-1 italic text-light-pink text-xxs">Price:</div>
               <div className="grid grid-cols-4 gap-2">
                 {costResources.map(({ resourceId, amount }) => (
@@ -95,7 +105,7 @@ export const CreateRaidsPopup = ({ onClose }: RoadBuildPopupProps) => {
                   />
                 ))}
               </div>
-            </div>
+            </div> */}
             <div className="flex flex-col p-2 left-2 bottom-2 rounded-[10px] bg-black/60">
               <div className="mb-1 ml-1 italic text-light-pink text-xxs">Stats:</div>
               <div className="grid grid-cols-4 gap-2">
@@ -117,11 +127,12 @@ export const CreateRaidsPopup = ({ onClose }: RoadBuildPopupProps) => {
             <NumberInput
               className="ml-2 mr-2"
               value={soldierAmount}
-              onChange={setSoldierAmount}
+              onChange={(value) => setSoldierAmount(Math.min(realmBattalions.length, value))}
               min={2}
               max={999}
               step={2}
             />
+            <div className="italic text-gold">Max {realmBattalions.length}</div>
           </div>
           <div className="flex flex-col items-center justify-center">
             <div className="flex">
@@ -143,12 +154,13 @@ export const CreateRaidsPopup = ({ onClose }: RoadBuildPopupProps) => {
                   variant="outline"
                   withoutSound
                 >
-                  {`Build Battalion`}
+                  {`Build Raiders`}
                 </Button>
               )}
               {loading && (
                 <Button
                   className="!px-[6px] !py-[2px] text-xxs ml-auto"
+                  onClick={() => {}}
                   disabled={!canBuild}
                   isLoading={true}
                   variant="outline"
