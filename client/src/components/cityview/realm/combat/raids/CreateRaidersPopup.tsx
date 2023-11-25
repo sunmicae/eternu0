@@ -8,16 +8,15 @@ import { useDojo } from "../../../../../DojoContext";
 import { getComponentValue } from "@latticexyz/recs";
 import { divideByPrecision, getEntityIdFromKeys } from "../../../../../utils/utils";
 import { useGetRealm } from "../../../../../hooks/helpers/useRealm";
-import { getResourceCost } from "../../../../../utils/combat";
+import { getBuildResourceCost } from "../../../../../utils/combat";
 import { Headline } from "../../../../../elements/Headline";
 import useUIStore from "../../../../../hooks/store/useUIStore";
 
-type RoadBuildPopupProps = {
-  //   toEntityId: number;
+type CreateRaidersPopupProps = {
   onClose: () => void;
 };
 
-export const CreateBattalionPopup = ({ onClose }: RoadBuildPopupProps) => {
+export const CreateRaidersPopup = ({ onClose }: CreateRaidersPopupProps) => {
   const {
     setup: {
       components: { Resource },
@@ -40,9 +39,8 @@ export const CreateBattalionPopup = ({ onClose }: RoadBuildPopupProps) => {
   const { realm } = useGetRealm(realmEntityId);
 
   // TODO: get info from contract config file
-  // calculate the costs of building/buying tools
   let costResources = useMemo(() => {
-    return getResourceCost(soldierAmount);
+    return getBuildResourceCost(soldierAmount);
   }, [soldierAmount]);
 
   const onBuild = async () => {
@@ -85,7 +83,7 @@ export const CreateBattalionPopup = ({ onClose }: RoadBuildPopupProps) => {
               <div className="flex items-center h-6 mr-2">
                 <img src="/images/units/troop-icon.png" className="h-[28px]" />
                 <div className="flex flex-col ml-1 text-center">
-                  <div className="bold">Warrior</div>
+                  <div className="bold">{`x${soldierAmount} Raiders`}</div>
                 </div>
               </div>
             </div>
@@ -172,7 +170,7 @@ export const CreateBattalionPopup = ({ onClose }: RoadBuildPopupProps) => {
                 variant="outline"
                 isLoading={loading}
               >
-                {`Build Battalions`}
+                {`Build Raiders`}
               </Button>
             </div>
             {!canBuild && <div className="text-xxs text-order-giants/70">Insufficient resources</div>}
