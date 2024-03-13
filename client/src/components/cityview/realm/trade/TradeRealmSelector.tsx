@@ -5,7 +5,6 @@ import { Has, getComponentValue, runQuery } from "@dojoengine/recs";
 import { RealmList } from "../RealmList";
 import { SelectableRealmInterface, getOrderName } from "@bibliothecadao/eternum";
 import { useRealm } from "../../../../hooks/helpers/useRealm";
-import { useTrade } from "../../../../hooks/helpers/useTrade";
 import { useCaravan } from "../../../../hooks/helpers/useCaravans";
 import { getRealm } from "../../../../utils/realms";
 
@@ -16,21 +15,27 @@ export const TradeRealmSelector = ({
   selectedRealmId: bigint | undefined;
   setSelectedRealmId: (selectedRealmId: bigint) => void;
 }) => {
-  const [selectableRealms, setSelectableRealms] = useState<SelectableRealmInterface[]>([]);
-
   const {
     setup: {
       components: { Realm },
     },
   } = useDojo();
 
-  const { getRealmAddressName } = useRealm();
-
+  const { getRealmAddressName, getRealmIdFromRealmEntityId, getRealmEntityIdFromRealmId } = useRealm();
   const { realmId, realmEntityId } = useRealmStore();
-
-  const { getRealmEntityIdFromRealmId } = useTrade();
-
   const { calculateDistance } = useCaravan();
+
+  const [selectableRealms, setSelectableRealms] = useState<SelectableRealmInterface[]>([]);
+  const [selectedRealmEntityId, setSelectedRealmEntityId] = useState<bigint | undefined>();
+
+  useEffect(() => {
+    if (selectedRealmEntityId) {
+      const realmId = getRealmIdFromRealmEntityId(selectedRealmEntityId);
+      if (realmId) {
+        setSelectedRealmId(realmId);
+      }
+    }
+  }, [selectedRealmEntityId]);
 
   useEffect(() => {
     const buildSelectableRealms = () => {
@@ -64,8 +69,9 @@ export const TradeRealmSelector = ({
   return (
     <RealmList
       selectableRealms={selectableRealms}
-      selectedRealmId={selectedRealmId}
-      setSelectedRealmId={setSelectedRealmId}
+      selectedRealmEntityId={selectedRealmEntityId}
+      setSelectedRealmEntityId={setSelectedRealmEntityId}
+      title="Make Direct Offer"
     />
   );
 };
