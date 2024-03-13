@@ -38,6 +38,10 @@ type ArmiesProps = {
 
 const BIOMES = biomes as Record<string, { color: string; depth: number }>;
 
+const FRIENDLY_ARMY_MODEL_DEFAULT_COLOR: string = "green";
+const FRIENDLY_ARMY_MODEL_HOVER_COLOR: string = "black";
+const FRIENDLY_ARMY_MODEL_SCALE: number = 2;
+
 export const Armies = ({ hexData }: ArmiesProps) => {
   const {
     setup: {
@@ -120,8 +124,10 @@ export const Armies = ({ hexData }: ArmiesProps) => {
             onPointerOut={onUnhover}
             onClick={() => onClick(id, contractPos)}
             key={i}
-            scale={1}
+            scale={FRIENDLY_ARMY_MODEL_SCALE}
             position={[uiPos.x + offset, uiPos.z, -uiPos.y]}
+            defaultColor={FRIENDLY_ARMY_MODEL_DEFAULT_COLOR}
+            hoverColor={FRIENDLY_ARMY_MODEL_HOVER_COLOR}
           ></ArmyModel>
         );
       })}
@@ -243,12 +249,21 @@ export const TravelingArmies = ({ hexData }: TravelingArmiesProps) => {
               onPointerOver={() => onHover(id, uiPos)}
               onPointerOut={onUnhover}
               key={i}
-              scale={1}
+              scale={FRIENDLY_ARMY_MODEL_SCALE}
               position={[uiPos.x, uiPos.z, -uiPos.y]}
+              defaultColor={FRIENDLY_ARMY_MODEL_DEFAULT_COLOR}
+              hoverColor={FRIENDLY_ARMY_MODEL_HOVER_COLOR}
             ></ArmyModel>
           );
         })}
-      {animationPath && <ArmyModel ref={animatedArmyRef} scale={1}></ArmyModel>}
+      {animationPath && (
+        <ArmyModel
+          ref={animatedArmyRef}
+          scale={FRIENDLY_ARMY_MODEL_SCALE}
+          defaultColor={FRIENDLY_ARMY_MODEL_DEFAULT_COLOR}
+          hoverColor={FRIENDLY_ARMY_MODEL_HOVER_COLOR}
+        ></ArmyModel>
+      )}
       {hoveredArmy && <ArmyInfoLabel position={hoveredArmy.position} armyId={hoveredArmy.id} />}
       {selectedArmy && <ArmyInfoLabel position={selectedArmy.position} armyId={selectedArmy.id} />}
     </group>
