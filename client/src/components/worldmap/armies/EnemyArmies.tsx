@@ -19,7 +19,6 @@ import { useRealm } from "../../../hooks/helpers/useRealm";
 import { useResources } from "../../../hooks/helpers/useResources";
 import { ResourceCost } from "../../../elements/ResourceCost";
 import { TIME_PER_TICK } from "../../network/EpochCountdown";
-import Button from "../../../elements/Button";
 
 export const ENEMY_ARMY_MODEL_DEFAULT_COLOR: string = "red";
 export const ENEMY_ARMY_MODEL_DEAD_COLOR: string = "black";
