@@ -56,38 +56,22 @@
   {
     "type": "impl",
     "name": "BankSystemsImpl",
-    "interface_name": "eternum::systems::bank::interface::IBankSystems"
+    "interface_name": "eternum::systems::bank::interface::bank::IBankSystems"
   },
   {
     "type": "interface",
-    "name": "eternum::systems::bank::interface::IBankSystems",
+    "name": "eternum::systems::bank::interface::bank::IBankSystems",
     "items": [
       {
         "type": "function",
-        "name": "swap",
+        "name": "open_account",
         "inputs": [
           {
             "name": "world",
             "type": "dojo::world::IWorldDispatcher"
           },
           {
-            "name": "bank_id",
-            "type": "core::integer::u128"
-          },
-          {
-            "name": "bank_swap_resource_cost_index",
-            "type": "core::integer::u8"
-          },
-          {
-            "name": "entity_id",
-            "type": "core::integer::u128"
-          },
-          {
-            "name": "bought_resource_type",
-            "type": "core::integer::u8"
-          },
-          {
-            "name": "bought_resource_amount",
+            "name": "bank_entity_id",
             "type": "core::integer::u128"
           }
         ],
@@ -145,7 +129,7 @@
   },
   {
     "type": "event",
-    "name": "eternum::systems::bank::contracts::bank_systems::Event",
+    "name": "eternum::systems::bank::contracts::bank_systems::bank_systems::Event",
     "kind": "enum",
     "variants": [
       {
