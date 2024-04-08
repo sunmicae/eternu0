@@ -1,56 +1,7 @@
 import { useMemo, useState } from "react";
 import { Tabs } from "@/ui/elements/tab";
-import { EntityResourceTable } from "../resources/EntityResourceTable";
-import Button from "@/ui/elements/Button";
 
-const exampleBanks = [
-  { id: 1, name: "Loaf", location: { x: 1, y: 1 } },
-  { id: 2, name: "Rashel", location: { x: 1, y: 1 } },
-  { id: 3, name: "Credence", location: { x: 1, y: 1 } },
-  { id: 4, name: "1337", location: { x: 1, y: 1 } },
-];
-
-export const HyperStructureList = () => {
-  const [selectedHyperstructure, setHyperstructure] = useState(null);
-
-  const handleBankClick = (bank: any) => {
-    setHyperstructure(bank);
-  };
-
-  const handleBreadcrumbClick = () => {
-    setHyperstructure(null);
-  };
-
-  return (
-    <div className="p-2">
-      {selectedHyperstructure ? (
-        <div>
-          <Button className="mb-3" variant="outline" size="xs" onClick={handleBreadcrumbClick}>
-            &lt; Back to Bank List
-          </Button>
-          <HyperstructurePanel hyperstructure={selectedHyperstructure} />
-        </div>
-      ) : (
-        <>
-          <h2>HyperStructures</h2>
-          <ul>
-            {exampleBanks.map((bank) => (
-              <li
-                className="text-xl my-1 border-b flex justify-between"
-                key={bank.id}
-                onClick={() => handleBankClick(bank)}
-              >
-                {bank.name} <span>see</span>
-              </li>
-            ))}
-          </ul>
-        </>
-      )}
-    </div>
-  );
-};
-
-const HyperstructurePanel = ({ hyperstructure }: any) => {
+export const HyperstructurePanel = ({ entity }: any) => {
   const [selectedTab, setSelectedTab] = useState(0);
 
   const tabs = useMemo(
@@ -80,7 +31,7 @@ const HyperstructurePanel = ({ hyperstructure }: any) => {
   return (
     <div>
       <div className="flex justify-between">
-        <h3>{hyperstructure.name}</h3>
+        <h3>{entity.name}</h3>
 
         <div>Owner: 0x..420</div>
       </div>
