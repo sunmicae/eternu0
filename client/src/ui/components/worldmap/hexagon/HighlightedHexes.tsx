@@ -6,7 +6,7 @@ import { useFrame } from "@react-three/fiber";
 import { useRef } from "react";
 
 const HighlightedHexes = () => {
-  const tubeRadius = 0.064; // Adjust the tube radius (width) as needed
+  const tubeRadius = 0.01; // Adjust the tube radius (width) as needed
   const radialSegments = 8; // Adjust for smoother or sharper corners
   const tubularSegments = 64; // Adjust for a smoother or more faceted tube
   const hexagonPath = createHexagonPath(HEX_RADIUS);
@@ -27,6 +27,7 @@ const HighlightedHexes = () => {
     const pulseFactor = Math.sin(elapsedTime * Math.PI) * 0.5 + 0.5;
     if (meshRef.current?.material) {
       meshRef.current.material.emissiveIntensity = pulseFactor;
+      meshRef.current.scale.set(pulseFactor, pulseFactor, pulseFactor);
     }
   });
 
@@ -41,7 +42,7 @@ const HighlightedHexes = () => {
             rotation={[0, 0, 0]}
             position={[highlightPosition[0], 0.32, highlightPosition[1]]}
           >
-            <meshPhongMaterial color={highlightColor} emissive={"red"} />
+            <meshPhongMaterial color={highlightColor} emissive={"green"} />
           </mesh>
         );
       })}
