@@ -3,37 +3,43 @@ import { SortButton, SortInterface } from "../../../elements/SortButton";
 import { SortPanel } from "../../../elements/SortPanel";
 import { OrderIcon } from "../../../elements/OrderIcon";
 import useUIStore from "../../../../hooks/store/useUIStore";
-import useLeaderBoardStore from "../../../../hooks/store/useLeaderBoardStore";
+import useLeaderBoardStore, { PlayerPointsLeaderboardInterface } from "../../../../hooks/store/useLeaderBoardStore";
 import Button from "../../../elements/Button";
-import { currencyIntlFormat, displayAddress } from "../../../utils/utils";
+import { currencyIntlFormat, displayAddress, sortItems } from "../../../utils/utils";
+
+type PlayerPointsLeaderboardKeys = keyof PlayerPointsLeaderboardInterface;
+interface SortingParamPlayerPointsLeaderboard {
+  label: string;
+  sortKey: PlayerPointsLeaderboardKeys;
+  className?: string;
+}
 
 export const PlayersLeaderboard = () => {
   const [loading, _] = useState(false);
-
-  const playerPointsLeaderboard = useLeaderBoardStore((state) => state.playerPointsLeaderboard);
-
-  const setTooltip = useUIStore((state) => state.setTooltip);
-
-  const sortingParams = useMemo(() => {
-    return [
-      { label: "Rank", sortKey: "rank" },
-      { label: "Name", sortKey: "name", className: "ml-8" },
-      { label: "Order", sortKey: "order", className: "ml-8" },
-      { label: "Address", sortKey: "address", className: "ml-10" },
-      { label: "Points", sortKey: "points", className: "ml-auto mr-2" },
-    ];
-  }, []);
-
   const [activeSort, setActiveSort] = useState<SortInterface>({
     sortKey: "number",
     sort: "none",
   });
 
+  const playerPointsLeaderboard = useLeaderBoardStore((state) => state.playerPointsLeaderboard);
+
+  const setTooltip = useUIStore((state) => state.setTooltip);
+
+  const sortingParams: SortingParamPlayerPointsLeaderboard[] = useMemo(() => {
+    return [
+      { label: "Rank", sortKey: "rank", className: "col-span-1" },
+      { label: "Name", sortKey: "addressName", className: "col-span-1" },
+      { label: "Order", sortKey: "order", className: "col-span-1" },
+      { label: "Address", sortKey: "address", className: "col-span-2" },
+      { label: "Points", sortKey: "totalPoints", className: "col-span-1" },
+    ];
+  }, []);
+
   useEffect(() => {}, [loading]);
 
   return (
     <div className="flex flex-col">
-      <SortPanel className="px-3 py-2">
+      <SortPanel className="px-3 py-2 grid grid-cols-6 gap-4">
         {sortingParams.map(({ label, sortKey, className }) => (
           <SortButton
             className={className}
@@ -51,29 +57,25 @@ export const PlayersLeaderboard = () => {
         ))}
       </SortPanel>
       {!loading && (
-        <div className="flex flex-col p-2 space-y-2 overflow-y-auto">
-          {playerPointsLeaderboard.map(({ order, addressName, address, isYours, totalPoints }, i) => {
-            return (
-              <div
-                key={i}
-                className={`flex flex-col p-2  clip-angled-sm ${isYours ? "bg-green/20" : ""}  text-xxs text-gold`}
-              >
-                <div className="flex items-center justify-around text-xxs">
-                  <div className="flex-none mr-5">{`#${i + 1}`}</div>
-                  <div className="flex-none w-10 text-left">{addressName}</div>
-                  <div className="flex-none w-10">
-                    <OrderIcon order={order} size="xs" />
-                  </div>
-
-                  <div className="flex-none text-left w-20">{displayAddress(address)}</div>
-
-                  <div className="flex-none w-16 text-left flex flex-cols pl-10">
-                    <div> {currencyIntlFormat(totalPoints, 0)}</div>
-                  </div>
+        <div className="flex flex-col p-3 space-y-2 overflow-y-auto">
+          {sortItems(playerPointsLeaderboard, activeSort).map(
+            ({ order, addressName, address, isYours, totalPoints, rank }) => {
+              return (
+                <div
+                  key={rank}
+                  className={`grid grid-cols-6 gap-4 clip-angled-sm p-1 ${
+                    isYours ? "bg-green/20" : ""
+                  }  text-xxs text-gold`}
+                >
+                  <div className="col-span-1 ">{`#${rank}`}</div>
+                  <div className="col-span-1">{addressName}</div>
+                  <OrderIcon className="col-span-1" order={order} size="xs" />
+                  <div className="col-span-2">{displayAddress(address)}</div>
+                  <div className="col-span-1"> {currencyIntlFormat(totalPoints, 0)}</div>
                 </div>
-              </div>
-            );
-          })}
+              );
+            },
+          )}
         </div>
       )}
       {loading && (
