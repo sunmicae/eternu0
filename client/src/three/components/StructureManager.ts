@@ -1,6 +1,5 @@
 import * as THREE from "three";
 import { GLTFLoader } from "three-stdlib";
-import WorldmapScene from "../scenes/Worldmap";
 import InstancedModel from "./InstancedModel";
 import { LabelManager } from "./LabelManager";
 import { getWorldPositionForHex } from "@/ui/utils/utils";
