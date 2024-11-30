@@ -35,7 +35,7 @@ export const RealmCard = ({ realm, isSelected, seasonPassMinted, toggleNftSelect
       <CardHeader>
         <CardTitle className=" items-center gap-2">
           <div className="uppercase text-sm mb-2 flex justify-between">
-            Season 0 Pass
+            Realm
             <div className="flex items-center gap-2 text-sm">
               {seasonPassMinted ? (
                 <div className="text-green">Pass Minted!</div>
