@@ -43,7 +43,11 @@ import { HomePage } from "vocs/components";
   </HomePage.Buttons>
 </HomePage.Root>
 
-\n\n---\n\nfile: docs/pages/development/client.mdx
+
+
+---
+
+file: docs/pages/development/client.mdx
 meta: {}
 
 # React Client
@@ -265,7 +269,11 @@ delay between the transaction being included in a block and Torii syncing, you m
 override is removed and the Recs being updated. This will cause your component (i.e. a building) to appear then
 disappear for a second before reappearing.
 
-\n\n---\n\nfile: docs/pages/development/collaborators.mdx
+
+
+---
+
+file: docs/pages/development/collaborators.mdx
 meta: {}
 
 import Collaborators from "@/components/Collaborators";
@@ -274,7 +282,11 @@ import Collaborators from "@/components/Collaborators";
 
 <Collaborators />
 
-\n\n---\n\nfile: docs/pages/development/contracts.mdx
+
+
+---
+
+file: docs/pages/development/contracts.mdx
 meta: {}
 
 # Contracts
@@ -396,7 +408,11 @@ mod production_systems {
 To test this system, you need to add it to the `contracts/src/utils/testing/world.cairo` file so it can be instantiated
 in the tests.
 
-\n\n---\n\nfile: docs/pages/development/getting-started.mdx
+
+
+---
+
+file: docs/pages/development/getting-started.mdx
 meta: {
   "layout": "docs"
 }
@@ -596,7 +612,11 @@ This file is subject to change, please keep an eye on the repository for potenti
   of the world to the client. This is done via queries to the Recs state using a simple query language, which doesn't
   support complex queries yet (e.g. joins, gt, lt, etc...).
 
-\n\n---\n\nfile: docs/pages/development/index.mdx
+
+
+---
+
+file: docs/pages/development/index.mdx
 meta: {
   "layout": "docs"
 }
@@ -609,7 +629,11 @@ meta: {
 * [SDK](/development/sdk)
 * [Collaborators](/development/collaborators)
 
-\n\n---\n\nfile: docs/pages/development/llm.mdx
+
+
+---
+
+file: docs/pages/development/llm.mdx
 meta: {
   "title": "LLM"
 }
@@ -618,7 +642,11 @@ meta: {
 
 These docs are experted at [https://eternum-docs.realms.world/llm.txt](https://eternum-docs.realms.world/llm.txt) for consumption by the LLM.
 
-\n\n---\n\nfile: docs/pages/development/sdk.mdx
+
+
+---
+
+file: docs/pages/development/sdk.mdx
 meta: {}
 
 # SDK
@@ -639,7 +667,11 @@ the constants/types of the world that needed to be transcribed to Typescript.
 Everything considered as client agnostic should be in there. The main reason for this separation is to be able to re-use
 this logic in any other project that uses Typescript, e.g. new mobile client, data analytics app, etc.
 
-\n\n---\n\nfile: docs/pages/mechanics/achievements.mdx
+
+
+---
+
+file: docs/pages/mechanics/achievements.mdx
 meta: {}
 
 # Achievements & Quests
@@ -661,7 +693,11 @@ achievement leaderboard.
 
 🌟 **Special**
 
-\n\n---\n\nfile: docs/pages/mechanics/key-concepts.mdx
+
+
+---
+
+file: docs/pages/mechanics/key-concepts.mdx
 meta: {
   "title": "Key Concepts",
   "description": "The foundational mechanics of Eternum"
@@ -766,7 +802,11 @@ This section outlines the core mechanics and systems that form the foundation of
 Eternum's seasonal gameplay culminates in victory through various achievement paths, with winners earning recognition
 and rewards that impact future seasons.
 
-\n\n---\n\nfile: docs/pages/mechanics/tribes.mdx
+
+
+---
+
+file: docs/pages/mechanics/tribes.mdx
 meta: {
   "title": "Tribes",
   "description": "Social organizations in Eternum"
@@ -806,14 +846,22 @@ In Eternum, Tribes represent player-formed organizations that enable cooperation
 * Access to tribe-only Hyperstructure contributions
   > *When Hyperstructure is set to tribe-only mode*
 
-\n\n---\n\nfile: docs/pages/mechanics/victory.mdx
+
+
+---
+
+file: docs/pages/mechanics/victory.mdx
 meta: {}
 
 # Victory
 
 Prize Pool & Split
 
-\n\n---\n\nfile: docs/pages/mechanics/worldmap-and-movement.mdx
+
+
+---
+
+file: docs/pages/mechanics/worldmap-and-movement.mdx
 meta: {}
 
 import TroopMovementTable from "@/components/TroopMovementTable";
@@ -897,7 +945,11 @@ lost (burned).
 Given the possibility of encountering hostile agent armies during exploration, Lords should ensure that their exploring
 armies are well-prepared and capable of defending themselves in unexpected combat situations.
 
-\n\n---\n\nfile: docs/pages/overview/bridging.mdx
+
+
+---
+
+file: docs/pages/overview/bridging.mdx
 meta: {}
 
 import { Callout } from "vocs/components";
@@ -994,7 +1046,11 @@ To preserve your assets, you **must**:
 
 This guide provides step-by-step instructions for bridging assets between Starknet and Eternum.
 
-\n\n---\n\nfile: docs/pages/overview/controller.mdx
+
+
+---
+
+file: docs/pages/overview/controller.mdx
 meta: {
   "title": "Cartridge Controller",
   "description": "Using the Cartridge Controller in Eternum"
@@ -1068,7 +1124,11 @@ Multi-credential support is coming soon to enhance device compatibility.
 Should you have any issues with the controller or require support, you can join the Cartridge Discord
 [here](https://discord.gg/cartridge).
 
-\n\n---\n\nfile: docs/pages/overview/disclaimer.mdx
+
+
+---
+
+file: docs/pages/overview/disclaimer.mdx
 meta: {}
 
 import { formatNumberWithSpaces } from "@/utils/formatting";
@@ -1147,7 +1207,11 @@ associated entities for any losses or disputes arising from your participation i
 Participation in Eternum constitutes your agreement to these terms, as well as all other terms and conditions outlined
 in the game’s documentation.
 
-\n\n---\n\nfile: docs/pages/overview/entry.mdx
+
+
+---
+
+file: docs/pages/overview/entry.mdx
 meta: {
   "title": "Game Entry & Participation",
   "description": "How to join and participate in Eternum seasons"
@@ -1201,7 +1265,11 @@ resources, training troops, and engaging in trade - but at 50% the rate of Realm
 accessibility and straightforward progression path from Settlement to City, makes Villages perfect for new players
 looking to learn the game mechanics without the constant threat of conquest.
 
-\n\n---\n\nfile: docs/pages/overview/introduction.mdx
+
+
+---
+
+file: docs/pages/overview/introduction.mdx
 meta: {
   "title": "Introduction to Eternum",
   "description": "Understanding the World of Eternum"
@@ -1280,7 +1348,11 @@ Explore our
 Eternum lays the foundation for future development with open architecture, community extensions, and a focus on
 innovation. It serves as a benchmark for onchain gaming capabilities.
 
-\n\n---\n\nfile: docs/pages/overview/links.mdx
+
+
+---
+
+file: docs/pages/overview/links.mdx
 meta: {
   "title": "Quick Links",
   "description": "Essential links for Eternum"
@@ -1303,7 +1375,11 @@ meta: {
 * [Twitter](https://x.com/LootRealms) - Follow the community
 * [Twitter](https://x.com/RealmsEternum) - Follow for Eternum updates
 
-\n\n---\n\nfile: docs/pages/overview/resource-addresses.mdx
+
+
+---
+
+file: docs/pages/overview/resource-addresses.mdx
 meta: {}
 
 import { ResourceAddresses } from "@/components/ResourceAddresses";
@@ -1312,7 +1388,11 @@ import { ResourceAddresses } from "@/components/ResourceAddresses";
 
 <ResourceAddresses />
 
-\n\n---\n\nfile: docs/pages/overview/world-physics.mdx
+
+
+---
+
+file: docs/pages/overview/world-physics.mdx
 meta: {}
 
 import { WeightTable } from "@/components/WeightTable";
@@ -1408,7 +1488,11 @@ Initial scouting reports have revealed some key details about the world:
 * Bandits roam throughout the lands and have established lairs in all of these locations. The newly arrived Lords will
   need to overcome these lawless brigands to bring order and control back to Eternum.
 
-\n\n---\n\nfile: docs/pages/mechanics/military/combat.mdx
+
+
+---
+
+file: docs/pages/mechanics/military/combat.mdx
 meta: {}
 
 import { BiomeCombat } from "@/components/BiomeCombat";
@@ -1532,7 +1616,11 @@ Combat in Eternum is determined by a simplified damage system, relying primarily
 modifiers, and biome interactions. Detailed damage calculations consider base damage, stamina bonuses or penalties,
 troop tier multipliers, and biome modifiers, resulting in straightforward yet strategic combat outcomes.
 
-\n\n---\n\nfile: docs/pages/mechanics/military/raiding.mdx
+
+
+---
+
+file: docs/pages/mechanics/military/raiding.mdx
 meta: {}
 
 ## Raiding
@@ -1553,7 +1641,362 @@ accordingly.
 
 Raids carried out against undefended structures succeed automatically, incurring no casualties for the raiding force.
 
-\n\n---\n\nfile: docs/pages/mechanics/realm-and-villages/buildings.mdx
+
+
+---
+
+file: docs/pages/mechanics/resources/production.mdx
+meta: {}
+
+import {
+  StandardTroopProduction,
+  SimpleTroopProduction,
+  SimpleResourceProduction,
+  StandardResourceProduction,
+  LaborProduction,
+  DonkeyProduction,
+} from "@/components/ResourceProduction";
+
+## Production
+
+### Standard vs. Simple
+
+As for building construction, Lords can choose between standard and simple production systems when deciding how they
+wish to produce their materials. This can be done by selecting the appropriate panel when making an order in the
+production screen.
+
+![Simple Mode Production](/gifs/simple-mode.gif)
+
+Note: Production works a little differently in Season 1 compared to Season 0. Instead of streaming resources unit by
+unit and producing an output for as long as you have the requisite inputs, Lords must now commit the full material
+requirements to the production order upfront. The output is then produced at a given rate per second.
+
+#### Standard Mode
+
+The classic Eternum system—every resource and troop production order requires food and a combination of other resources
+as inputs. As with buildings, standard mode is the more complex but efficient way to produce materials.
+
+#### Simple Mode
+
+Simple mode reduces the requirements for a production order to food and labor. This is, once again, less efficient in
+both time and resources—but it allows Lords to produce resources on their Realm or Village even if they don't have
+access to the input resources required in standard mode.
+
+### Materials Production
+
+#### Food
+
+The rich and fertile lands of Eternum produce two staple food sources, Wheat and Fish. These are the only materials that
+can be produced without inputs, so once a Farm or Fishing Village has been constructed, they can produce food
+indefinitely.
+
+#### Resources
+
+The 22 resources found in Eternum are the backbone of the world economy. Producing one resource requires the input of
+two other resources (standard mode), or labor (simple mode). Resources are also the main components in building
+construction, troop production and Hyperstructure contributions - so mastery of these assets is key to success and
+security.
+
+<SimpleResourceProduction />
+
+<StandardResourceProduction />
+
+#### Labor
+
+Labor is a new mechanic in Season 1 that has been introduced to simplify and supplement gameplay. It is the primary
+input for buildings and production in simple mode, but is also required in standard mode for building construction,
+Realm upgrades and Hyperstructure contribution.
+
+Labor is produced by permanently burning resources in the central structure of a Realm or Village. This creates a steady
+stream of Labor at a fixed rate. Each of the 22 resources can be burned to produce Labor at varying efficiency,
+dependent on rarity. The amount of resources burned per second to produce Labor at the fixed rate is as follows:
+
+<LaborProduction />
+
+#### Troops
+
+Troops are essential for exploration, defending your lands and conquering your enemies. Every Lord will be required to
+use military buildings to produce troops and ensure they remain a relevant force throughout the game. In Season 1, two
+new troop tiers have been introduced, each requiring a combination of food, rare resources, and troops of the previous
+tier as input for production.
+
+Note: Only T1 troops can be produced in both standard and simple mode. T2 and T3 troops can only be produced in standard
+mode.
+
+<SimpleTroopProduction />
+
+<StandardTroopProduction />
+
+#### Donkeys
+
+The humble steeds that move all materials around Eternum must themselves be produced in a market building. Donkeys are
+one-time-use and consumed after a single journey, so Lords will need to procure a steady supply of donkeys, either
+through production or purchase, to ensure that they can sustain their supply chains, trade with other players, and buy
+and sell from the Banks. Since donkeys are the 'gas' of this onchain world, they consume $LORDS - the native token of
+the ecosystem - during production.
+
+<DonkeyProduction />
+
+
+
+---
+
+file: docs/pages/mechanics/resources/resources.mdx
+meta: {}
+
+import RarityResourceTable from "@/components/RarityResourceTable";
+import ResourceIcon from "@/components/ResourceIcon";
+import TroopsLimitTable from "@/components/TroopsLimitTable";
+import { ResourcesIds } from "@bibliothecadao/types";
+
+# Resources
+
+Resources are the foundation of **Eternum**'s economy. Each of the 22 resources plays a vital role in the game's
+ecosystem, from basic production to advanced military operations. All in-game resources can be traded freely and bridged
+out as ERC20 tokens through the central bank.
+
+![Produce from building](/gifs/produce-from-building-click.gif)
+
+## Resource Categories
+
+#### Resource Tiers
+
+Resources are distributed across the 8,000 Realms based on rarity, creating natural scarcity and trade opportunities.
+
+<RarityResourceTable />
+
+### Basic Resources
+
+#### Food
+
+<div style={{ display: "flex", alignItems: "baseline", gap: "0.5rem", marginBottom: "0.75rem" }}>
+  <ResourceIcon name="Wheat" id={ResourcesIds.Wheat} />
+
+  <ResourceIcon name="Fish" id={ResourcesIds.Fish} />
+</div>
+
+Food is the cornerstone of your realm's economy:
+
+* Produced without additional resource inputs
+* Required for most production chains
+* Essential for maintaining troops and construction
+
+<div style={{ margin: "1.5rem 0", borderTop: "1px solid #4d3923" }} />
+
+### Strategic Resources
+
+#### Military
+
+<div style={{ display: "flex", alignItems: "baseline", gap: "0.5rem", marginBottom: "0.75rem" }}>
+  <ResourceIcon name="Knight" id={ResourcesIds.Knight} />
+
+  <ResourceIcon name="Crossbowman" id={ResourcesIds.Crossbowman} />
+
+  <ResourceIcon name="Paladin" id={ResourcesIds.Paladin} />
+</div>
+
+<TroopsLimitTable />
+
+Military units have unique properties:
+
+* They can be traded as resources
+* Cannot be converted back to tradeable form once assigned to an army
+* Become permanent once assigned to armies but are transferable to other armies on the same hex
+
+<div style={{ margin: "1.5rem 0", borderTop: "1px solid #4d3923" }} />
+
+#### Transport
+
+<div style={{ display: "flex", alignItems: "baseline", gap: "0.5rem", marginBottom: "0.75rem" }}>
+  <ResourceIcon name="Donkey" id={ResourcesIds.Donkey} />
+</div>
+
+Essential for logistics:
+
+* Required for moving resources
+* Consumed during transport
+* Critical for trade and supply chains
+
+<div style={{ margin: "1.5rem 0", borderTop: "1px solid #4d3923" }} />
+
+### Special Resources
+
+#### **$LORDS** Currency
+
+<div style={{ display: "flex", alignItems: "baseline", gap: "0.5rem", marginBottom: "0.75rem" }}>
+  <ResourceIcon name="Lords" id={ResourcesIds.Lords} size="xl" />
+</div>
+
+**$LORDS** is Eternum's economic backbone:
+
+* Used for all market transactions
+* Bridgeable to external networks
+* Required for game fees and operations
+
+#### Labor
+
+<div style={{ display: "flex", alignItems: "baseline", gap: "0.5rem", marginBottom: "0.75rem" }}>
+  <ResourceIcon name="Labor" id={ResourcesIds.Labor} />
+</div>
+
+Labor is a fundamental production resource:
+
+* Required for most building and production activities
+* Regenerates over time based on population
+* Cannot be directly traded but can be allocated to various tasks
+* Essential for realm development and resource gathering
+
+#### Ancient Fragments
+
+<div style={{ display: "flex", alignItems: "baseline", gap: "0.5rem", marginBottom: "0.75rem" }}>
+  <ResourceIcon name="Ancient Fragments" id={ResourcesIds.AncientFragment} />
+</div>
+
+Strategic end-game resource:
+
+* Only found in world map Fragment Mines
+* Required for Hyperstructures
+* Cannot be produced by Realms
+
+
+
+---
+
+file: docs/pages/mechanics/resources/storage.mdx
+meta: {}
+
+import { WeightTable } from "@/components/WeightTable";
+import { formatNumberWithCommas } from "@/utils/formatting";
+import { divideByPrecision } from "@/utils/resources";
+import { CapacityConfig, ResourcesIds } from "@bibliothecadao/types";
+import { ETERNUM_CONFIG } from "@/utils/config";
+
+## Storage System
+
+Storage limits how many resources your realm can hold. Managing your storage capacity effectively is key to developing
+your realm.
+
+### Resource Weights
+
+Resources in Eternum have different weights that affect storage:
+
+<WeightTable />
+
+### Storehouses <img src="/images/buildings/construction/storehouse.png" alt="Storehouse" width="300" className="float-right" />
+
+Expand your storage capacity to support your growing realm:
+
+* **Capacity**: Each storehouse adds
+  {formatNumberWithCommas(ETERNUM_CONFIG().carryCapacityGram[CapacityConfig.Storehouse]/1000 )}kg of storage per
+  resource
+
+* **Expansion**: Build additional storehouses to increase total storage.
+
+* **When storage is full**:
+  * New production is wasted
+  * Input resources continue to be consumed
+
+### Storage Management Tips
+
+> 💡 **Best Practices**
+>
+> * Check storage levels regularly
+> * Build new storehouses before reaching capacity
+> * Pause production when storage is nearly full
+> * Plan resource usage to maximize storage efficiency
+
+
+
+---
+
+file: docs/pages/mechanics/resources/transfers-and-trade.mdx
+meta: {}
+
+# Transfers & Trade
+
+## Transport
+
+### Transfers
+
+Throughout the season, Lords will face the need to transfer materials from place to place around the world map, whether
+it be to their own Realms and Villages, or other structures like Banks, Hyperstructures, and Fragment Mines. Lords have
+two primary options for initiating transfers:
+
+* **Detailed Transfer**: Players can use the comprehensive transfer menu accessible from the Trade tab. This allows
+  transfers of multiple types of materials simultaneously, to any structure on the map—including those belonging to
+  other players.
+
+![Detailed Transfer](/gifs/transfer-all.gif)
+
+* **Quick Transfer**: Alternatively, Lords can swiftly transfer resources between their own structures using the
+  resources sidebar, ideal for managing internal logistics and maintaining supply chains.
+
+![Quick Transfer](/gifs/transfer-own.gif)
+
+### The Donkey Network
+
+When a transfer is initiated, donkeys travel through the invisible and immutable donkey network. This is the key
+infrastructure upon which all material transport takes place, facilitating trade between players and Banks. One donkey
+is capable of carrying up to 500 kg of materials, so the number of donkeys required for a transfer depends on the total
+weight of the materials being moved. Once a transfer is initiated, it cannot be cancelled, and the journey will take
+some time depending on the distance to the destination structure. Upon arrival, transferred materials and donkeys must
+be manually claimed via the 'Resource Arrivals' tab before they become available for use.
+
+## Banks & Marketplaces
+
+### Banks
+
+<div style={{ display: "flex", justifyContent: "center", margin: "2rem 0" }}>
+  <img src="/images/buildings/construction/bank.png" alt="Bank Building" style={{ maxWidth: "100%", height: "auto", borderRadius: "8px" }} />
+</div>
+
+Six ancient Banks stand evenly distributed around, and equidistant from, the centre of the map.
+
+At the start of the game, each Bank is occupied by powerful groups of bandits. Lords who conquer a Bank become the
+beneficiary of any fees from the Automated Market Maker (AMM) trades that they facilitate. Although Banks collect fees
+independently, they collectively share liquidity, ensuring consistent and stable trading conditions throughout Eternum.
+Realms and Villages automatically utilize their nearest Bank when trading through the AMM.
+
+### AMM (Automated Market Maker)
+
+The Automated Market Maker (AMM) is a decentralized trading protocol facilitated by the six Banks, allowing for
+instantaneous and trustless trades 24/7—the DeFi of Eternum. Trades executed via the AMM automatically utilize the
+closest Bank, directing trade fees specifically to that Bank's owner. Lords can further benefit from the AMM by
+contributing materials and $LORDS to liquidity pools, earning a share of the fees generated from subsequent swaps. Lords
+should be aware of the relatively high fees for using the AMM and consider the Orderbook for other trading options
+first.
+
+### Orderbook
+
+Complementing the AMM, the Orderbook is a peer-to-peer marketplace, allowing Lords to place precise buy or sell orders
+at chosen quantities and prices. This traditional method of trading incurs lower fees and offers Lords strategic
+control, enabling them to manage market conditions to their advantage and set OTC orders for friends and allies.
+
+## Bridging (Portals)
+
+Portals provide Lords with the ability to bridge materials into and out of Eternum, connecting the in-game economy with
+the Starknet infrastructure layer. Portals are mysterious and unstable devices, so they tend to burn up most of the
+materials sent through. However, there is evidence that the power of the Hyperstructures can increase the stability of
+Portals throughout Eternum. As Lords manage to reestablish these mighty structures throughout the land, the efficiency
+of bridging in and out of Eternum improves for all.
+
+\[efficiency table]
+
+Each Realm comes equipped with a Portal. Realm Lords are able to bridge materials both into and out of their Realms
+directly. Villages, however, have more limited bridging capabilities—they can bridge materials out of Eternum, but not
+in. This is in line with their existing restrictions on receiving troops from external sources. They are also limited to
+utilizing the Portal belonging to their parent Realm, for which the Realm owner collects a 5% fee on all materials and
+tokens bridged out of the game.
+
+Banks also have portals to allow Lords to manage liquidity positions. These positions may be bridged in and out
+directly, and are linked with the wallet rather than a particular Realm or Village. Therefore, if a Lord loses their
+Realm to another through conquest, they will still be able to manage any LP that they have with the bank.
+
+
+
+---
+
+file: docs/pages/mechanics/realm-and-villages/buildings.mdx
 meta: {}
 
 import BuildingCard from "../../../components/BuildingCard";
@@ -2049,7 +2492,11 @@ available for construction in standard mode.
   />
 </div>
 
-\n\n---\n\nfile: docs/pages/mechanics/realm-and-villages/realm.mdx
+
+
+---
+
+file: docs/pages/mechanics/realm-and-villages/realm.mdx
 meta: {}
 
 import { StartingResources, StructureType } from "@/components/StartingResources";
@@ -2091,7 +2538,11 @@ your defences. Each progression requires specific materials, outlined in the tab
 
 <RealmDefenseSlotsTable />
 
-\n\n---\n\nfile: docs/pages/mechanics/realm-and-villages/villages.mdx
+
+
+---
+
+file: docs/pages/mechanics/realm-and-villages/villages.mdx
 meta: {}
 
 import ResourceProbability from "@/components/ResourceProbability";
@@ -2136,7 +2587,11 @@ by using the donkey network.
 Villages have a limited progression path and may only upgrade once from Settlement to City. The cost and benefits of
 this progression is the same as that of a Realm.
 
-\n\n---\n\nfile: docs/pages/mechanics/realm-and-villages/wonders.mdx
+
+
+---
+
+file: docs/pages/mechanics/realm-and-villages/wonders.mdx
 meta: {
   "title": "Wonders",
   "description": "The Wonders of Realms Eternum"
@@ -2147,342 +2602,11 @@ meta: {
 > **Work in Progress:** This documentation is currently under development and will be updated with more information
 > soon.
 
-\n\n---\n\nfile: docs/pages/mechanics/resources/production.mdx
-meta: {}
 
-import {
-  StandardTroopProduction,
-  SimpleTroopProduction,
-  SimpleResourceProduction,
-  StandardResourceProduction,
-  LaborProduction,
-  DonkeyProduction,
-} from "@/components/ResourceProduction";
 
-## Production
+---
 
-### Standard vs. Simple
-
-As for building construction, Lords can choose between standard and simple production systems when deciding how they
-wish to produce their materials. This can be done by selecting the appropriate panel when making an order in the
-production screen.
-
-![Simple Mode Production](/gifs/simple-mode.gif)
-
-Note: Production works a little differently in Season 1 compared to Season 0. Instead of streaming resources unit by
-unit and producing an output for as long as you have the requisite inputs, Lords must now commit the full material
-requirements to the production order upfront. The output is then produced at a given rate per second.
-
-#### Standard Mode
-
-The classic Eternum system—every resource and troop production order requires food and a combination of other resources
-as inputs. As with buildings, standard mode is the more complex but efficient way to produce materials.
-
-#### Simple Mode
-
-Simple mode reduces the requirements for a production order to food and labor. This is, once again, less efficient in
-both time and resources—but it allows Lords to produce resources on their Realm or Village even if they don't have
-access to the input resources required in standard mode.
-
-### Materials Production
-
-#### Food
-
-The rich and fertile lands of Eternum produce two staple food sources, Wheat and Fish. These are the only materials that
-can be produced without inputs, so once a Farm or Fishing Village has been constructed, they can produce food
-indefinitely.
-
-#### Resources
-
-The 22 resources found in Eternum are the backbone of the world economy. Producing one resource requires the input of
-two other resources (standard mode), or labor (simple mode). Resources are also the main components in building
-construction, troop production and Hyperstructure contributions - so mastery of these assets is key to success and
-security.
-
-<SimpleResourceProduction />
-
-<StandardResourceProduction />
-
-#### Labor
-
-Labor is a new mechanic in Season 1 that has been introduced to simplify and supplement gameplay. It is the primary
-input for buildings and production in simple mode, but is also required in standard mode for building construction,
-Realm upgrades and Hyperstructure contribution.
-
-Labor is produced by permanently burning resources in the central structure of a Realm or Village. This creates a steady
-stream of Labor at a fixed rate. Each of the 22 resources can be burned to produce Labor at varying efficiency,
-dependent on rarity. The amount of resources burned per second to produce Labor at the fixed rate is as follows:
-
-<LaborProduction />
-
-#### Troops
-
-Troops are essential for exploration, defending your lands and conquering your enemies. Every Lord will be required to
-use military buildings to produce troops and ensure they remain a relevant force throughout the game. In Season 1, two
-new troop tiers have been introduced, each requiring a combination of food, rare resources, and troops of the previous
-tier as input for production.
-
-Note: Only T1 troops can be produced in both standard and simple mode. T2 and T3 troops can only be produced in standard
-mode.
-
-<SimpleTroopProduction />
-
-<StandardTroopProduction />
-
-#### Donkeys
-
-The humble steeds that move all materials around Eternum must themselves be produced in a market building. Donkeys are
-one-time-use and consumed after a single journey, so Lords will need to procure a steady supply of donkeys, either
-through production or purchase, to ensure that they can sustain their supply chains, trade with other players, and buy
-and sell from the Banks. Since donkeys are the 'gas' of this onchain world, they consume $LORDS - the native token of
-the ecosystem - during production.
-
-<DonkeyProduction />
-
-\n\n---\n\nfile: docs/pages/mechanics/resources/resources.mdx
-meta: {}
-
-import RarityResourceTable from "@/components/RarityResourceTable";
-import ResourceIcon from "@/components/ResourceIcon";
-import TroopsLimitTable from "@/components/TroopsLimitTable";
-import { ResourcesIds } from "@bibliothecadao/types";
-
-# Resources
-
-Resources are the foundation of **Eternum**'s economy. Each of the 22 resources plays a vital role in the game's
-ecosystem, from basic production to advanced military operations. All in-game resources can be traded freely and bridged
-out as ERC20 tokens through the central bank.
-
-![Produce from building](/gifs/produce-from-building-click.gif)
-
-## Resource Categories
-
-#### Resource Tiers
-
-Resources are distributed across the 8,000 Realms based on rarity, creating natural scarcity and trade opportunities.
-
-<RarityResourceTable />
-
-### Basic Resources
-
-#### Food
-
-<div style={{ display: "flex", alignItems: "baseline", gap: "0.5rem", marginBottom: "0.75rem" }}>
-  <ResourceIcon name="Wheat" id={ResourcesIds.Wheat} />
-
-  <ResourceIcon name="Fish" id={ResourcesIds.Fish} />
-</div>
-
-Food is the cornerstone of your realm's economy:
-
-* Produced without additional resource inputs
-* Required for most production chains
-* Essential for maintaining troops and construction
-
-<div style={{ margin: "1.5rem 0", borderTop: "1px solid #4d3923" }} />
-
-### Strategic Resources
-
-#### Military
-
-<div style={{ display: "flex", alignItems: "baseline", gap: "0.5rem", marginBottom: "0.75rem" }}>
-  <ResourceIcon name="Knight" id={ResourcesIds.Knight} />
-
-  <ResourceIcon name="Crossbowman" id={ResourcesIds.Crossbowman} />
-
-  <ResourceIcon name="Paladin" id={ResourcesIds.Paladin} />
-</div>
-
-<TroopsLimitTable />
-
-Military units have unique properties:
-
-* They can be traded as resources
-* Cannot be converted back to tradeable form once assigned to an army
-* Become permanent once assigned to armies but are transferable to other armies on the same hex
-
-<div style={{ margin: "1.5rem 0", borderTop: "1px solid #4d3923" }} />
-
-#### Transport
-
-<div style={{ display: "flex", alignItems: "baseline", gap: "0.5rem", marginBottom: "0.75rem" }}>
-  <ResourceIcon name="Donkey" id={ResourcesIds.Donkey} />
-</div>
-
-Essential for logistics:
-
-* Required for moving resources
-* Consumed during transport
-* Critical for trade and supply chains
-
-<div style={{ margin: "1.5rem 0", borderTop: "1px solid #4d3923" }} />
-
-### Special Resources
-
-#### **$LORDS** Currency
-
-<div style={{ display: "flex", alignItems: "baseline", gap: "0.5rem", marginBottom: "0.75rem" }}>
-  <ResourceIcon name="Lords" id={ResourcesIds.Lords} size="xl" />
-</div>
-
-**$LORDS** is Eternum's economic backbone:
-
-* Used for all market transactions
-* Bridgeable to external networks
-* Required for game fees and operations
-
-#### Labor
-
-<div style={{ display: "flex", alignItems: "baseline", gap: "0.5rem", marginBottom: "0.75rem" }}>
-  <ResourceIcon name="Labor" id={ResourcesIds.Labor} />
-</div>
-
-Labor is a fundamental production resource:
-
-* Required for most building and production activities
-* Regenerates over time based on population
-* Cannot be directly traded but can be allocated to various tasks
-* Essential for realm development and resource gathering
-
-#### Ancient Fragments
-
-<div style={{ display: "flex", alignItems: "baseline", gap: "0.5rem", marginBottom: "0.75rem" }}>
-  <ResourceIcon name="Ancient Fragments" id={ResourcesIds.AncientFragment} />
-</div>
-
-Strategic end-game resource:
-
-* Only found in world map Fragment Mines
-* Required for Hyperstructures
-* Cannot be produced by Realms
-
-\n\n---\n\nfile: docs/pages/mechanics/resources/storage.mdx
-meta: {}
-
-import { WeightTable } from "@/components/WeightTable";
-import { formatNumberWithCommas } from "@/utils/formatting";
-import { divideByPrecision } from "@/utils/resources";
-import { CapacityConfig, ResourcesIds } from "@bibliothecadao/types";
-import { ETERNUM_CONFIG } from "@/utils/config";
-
-## Storage System
-
-Storage limits how many resources your realm can hold. Managing your storage capacity effectively is key to developing
-your realm.
-
-### Resource Weights
-
-Resources in Eternum have different weights that affect storage:
-
-<WeightTable />
-
-### Storehouses <img src="/images/buildings/construction/storehouse.png" alt="Storehouse" width="300" className="float-right" />
-
-Expand your storage capacity to support your growing realm:
-
-* **Capacity**: Each storehouse adds
-  {formatNumberWithCommas(ETERNUM_CONFIG().carryCapacityGram[CapacityConfig.Storehouse]/1000 )}kg of storage per
-  resource
-
-* **Expansion**: Build additional storehouses to increase total storage.
-
-* **When storage is full**:
-  * New production is wasted
-  * Input resources continue to be consumed
-
-### Storage Management Tips
-
-> 💡 **Best Practices**
->
-> * Check storage levels regularly
-> * Build new storehouses before reaching capacity
-> * Pause production when storage is nearly full
-> * Plan resource usage to maximize storage efficiency
-
-\n\n---\n\nfile: docs/pages/mechanics/resources/transfers-and-trade.mdx
-meta: {}
-
-# Transfers & Trade
-
-## Transport
-
-### Transfers
-
-Throughout the season, Lords will face the need to transfer materials from place to place around the world map, whether
-it be to their own Realms and Villages, or other structures like Banks, Hyperstructures, and Fragment Mines. Lords have
-two primary options for initiating transfers:
-
-* **Detailed Transfer**: Players can use the comprehensive transfer menu accessible from the Trade tab. This allows
-  transfers of multiple types of materials simultaneously, to any structure on the map—including those belonging to
-  other players.
-
-![Detailed Transfer](/gifs/transfer-all.gif)
-
-* **Quick Transfer**: Alternatively, Lords can swiftly transfer resources between their own structures using the
-  resources sidebar, ideal for managing internal logistics and maintaining supply chains.
-
-![Quick Transfer](/gifs/transfer-own.gif)
-
-### The Donkey Network
-
-When a transfer is initiated, donkeys travel through the invisible and immutable donkey network. This is the key
-infrastructure upon which all material transport takes place, facilitating trade between players and Banks. One donkey
-is capable of carrying up to 500 kg of materials, so the number of donkeys required for a transfer depends on the total
-weight of the materials being moved. Once a transfer is initiated, it cannot be cancelled, and the journey will take
-some time depending on the distance to the destination structure. Upon arrival, transferred materials and donkeys must
-be manually claimed via the 'Resource Arrivals' tab before they become available for use.
-
-## Banks & Marketplaces
-
-### Banks
-
-<div style={{ display: "flex", justifyContent: "center", margin: "2rem 0" }}>
-  <img src="/images/buildings/construction/bank.png" alt="Bank Building" style={{ maxWidth: "100%", height: "auto", borderRadius: "8px" }} />
-</div>
-
-Six ancient Banks stand evenly distributed around, and equidistant from, the centre of the map.
-
-At the start of the game, each Bank is occupied by powerful groups of bandits. Lords who conquer a Bank become the
-beneficiary of any fees from the Automated Market Maker (AMM) trades that they facilitate. Although Banks collect fees
-independently, they collectively share liquidity, ensuring consistent and stable trading conditions throughout Eternum.
-Realms and Villages automatically utilize their nearest Bank when trading through the AMM.
-
-### AMM (Automated Market Maker)
-
-The Automated Market Maker (AMM) is a decentralized trading protocol facilitated by the six Banks, allowing for
-instantaneous and trustless trades 24/7—the DeFi of Eternum. Trades executed via the AMM automatically utilize the
-closest Bank, directing trade fees specifically to that Bank's owner. Lords can further benefit from the AMM by
-contributing materials and $LORDS to liquidity pools, earning a share of the fees generated from subsequent swaps. Lords
-should be aware of the relatively high fees for using the AMM and consider the Orderbook for other trading options
-first.
-
-### Orderbook
-
-Complementing the AMM, the Orderbook is a peer-to-peer marketplace, allowing Lords to place precise buy or sell orders
-at chosen quantities and prices. This traditional method of trading incurs lower fees and offers Lords strategic
-control, enabling them to manage market conditions to their advantage and set OTC orders for friends and allies.
-
-## Bridging (Portals)
-
-Portals provide Lords with the ability to bridge materials into and out of Eternum, connecting the in-game economy with
-the Starknet infrastructure layer. Portals are mysterious and unstable devices, so they tend to burn up most of the
-materials sent through. However, there is evidence that the power of the Hyperstructures can increase the stability of
-Portals throughout Eternum. As Lords manage to reestablish these mighty structures throughout the land, the efficiency
-of bridging in and out of Eternum improves for all.
-
-\[efficiency table]
-
-Each Realm comes equipped with a Portal. Realm Lords are able to bridge materials both into and out of their Realms
-directly. Villages, however, have more limited bridging capabilities—they can bridge materials out of Eternum, but not
-in. This is in line with their existing restrictions on receiving troops from external sources. They are also limited to
-utilizing the Portal belonging to their parent Realm, for which the Realm owner collects a 5% fee on all materials and
-tokens bridged out of the game.
-
-Banks also have portals to allow Lords to manage liquidity positions. These positions may be bridged in and out
-directly, and are linked with the wallet rather than a particular Realm or Village. Therefore, if a Lord loses their
-Realm to another through conquest, they will still be able to manage any LP that they have with the bank.
-
-\n\n---\n\nfile: docs/pages/mechanics/world-structures/hyperstructures.mdx
+file: docs/pages/mechanics/world-structures/hyperstructures.mdx
 meta: {}
 
 import { HyperstructureTable } from "@/components/HyperstructureTable";
@@ -2493,7 +2617,11 @@ import { HyperstructureTable } from "@/components/HyperstructureTable";
 
 <HyperstructureTable />
 
-\n\n---\n\nfile: docs/pages/mechanics/world-structures/world-structures.mdx
+
+
+---
+
+file: docs/pages/mechanics/world-structures/world-structures.mdx
 meta: {}
 
 # World Structures
